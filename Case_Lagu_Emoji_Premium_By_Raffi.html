@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Case Lagu Premium • By Raffi</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0a0a0f;
+    --surface:   #12121a;
+    --card:      #1a1a26;
+    --border:    #2a2a3d;
+    --neon:      #00f5a0;
+    --neon2:     #00d9f5;
+    --accent:    #ff4f8b;
+    --text:      #e8e8f0;
+    --muted:     #6b6b88;
+    --radius:    16px;
+    --ease:      cubic-bezier(.22,.9,.32,1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  svg { display: block; }
+  .icon { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.15em; }
+
+  /* Hilangkan outline biru bawaan browser saat tap/klik/focus */
+  button, a, .chip, .history-item, input, svg, .h-del {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus, a:focus, .chip:focus, input:focus {
+    outline: none;
+  }
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--neon);
+    outline-offset: 2px;
+  }
+
+  /* ── GRID BG ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,160,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,160,.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 16px 80px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 40px 0 24px;
+    text-align: center;
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(0,245,160,.12), rgba(0,217,245,.08));
+    border: 1px solid rgba(0,245,160,.25);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--neon);
+    margin-bottom: 16px;
+  }
+
+  .logo-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--neon);
+    border-radius: 50%;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .4; transform: scale(.7); }
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 10vw, 56px);
+    letter-spacing: 3px;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--neon) 0%, var(--neon2) 50%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+    letter-spacing: .5px;
+  }
+
+  .subtitle span {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ── PLATFORM CHIPS ── */
+  .chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 20px 0;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    transition: border-color .25s var(--ease), color .25s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease), transform .15s var(--ease);
+    user-select: none;
+  }
+
+  .chip svg { width: 13px; height: 13px; transition: transform .25s var(--ease); }
+
+  .chip:hover { transform: translateY(-1px); }
+
+  .chip.active {
+    border-color: var(--neon);
+    color: var(--neon);
+    background: rgba(0,245,160,.08);
+    box-shadow: 0 0 12px rgba(0,245,160,.15);
+  }
+
+  .chip.active svg { transform: scale(1.1); }
+
+  /* ── SEARCH BOX ── */
+  .search-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px 4px 4px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color .25s var(--ease), box-shadow .25s var(--ease);
+    margin-bottom: 12px;
+  }
+
+  .search-wrap:focus-within {
+    border-color: var(--neon);
+    box-shadow: 0 0 24px rgba(0,245,160,.12);
+  }
+
+  .search-icon {
+    flex-shrink: 0;
+    opacity: .5;
+    color: var(--text);
+    width: 18px; height: 18px;
+  }
+
+  #queryInput {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    padding: 14px 0;
+    min-width: 0;
+  }
+
+  #queryInput::placeholder { color: var(--muted); }
+
+  #searchBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--neon), var(--neon2));
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    color: #0a0a0f;
+    cursor: pointer;
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease), opacity .2s var(--ease);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  #searchBtn svg { width: 16px; height: 16px; }
+
+  #searchBtn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(0,245,160,.3);
+  }
+
+  #searchBtn:active { transform: translateY(0) scale(.97); }
+  #searchBtn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  #searchBtn .icon-spin { animation: spin .8s linear infinite; display: none; }
+  #searchBtn.loading .icon-spin { display: block; }
+  #searchBtn.loading .icon-static { display: none; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── STATUS ── */
+  #status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    padding: 0 16px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    border: 1px solid transparent;
+    transition: max-height .35s var(--ease), opacity .3s var(--ease), padding .35s var(--ease), margin .35s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
+  }
+
+  #status.show {
+    max-height: 60px;
+    opacity: 1;
+    padding: 14px 16px;
+  }
+
+  #status.loading {
+    background: rgba(0,217,245,.08);
+    border-color: rgba(0,217,245,.2);
+    color: var(--neon2);
+  }
+
+  #status.error {
+    background: rgba(255,79,139,.08);
+    border-color: rgba(255,79,139,.2);
+    color: var(--accent);
+  }
+
+  #status svg { width: 16px; height: 16px; flex-shrink: 0; }
+  #status .icon-spin { animation: spin .8s linear infinite; }
+
+  /* ── RESULT CARD ── */
+  #result {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height .5s var(--ease), opacity .4s var(--ease);
+  }
+
+  #result.show {
+    max-height: 900px;
+    opacity: 1;
+  }
+
+  .music-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transform: translateY(16px);
+    opacity: 0;
+    transition: transform .45s var(--ease), opacity .45s var(--ease);
+  }
+
+  #result.show .music-card {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .card-top {
+    background: linear-gradient(135deg, #0f1f18 0%, #0d1a23 100%);
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .thumb {
+    width: 72px; height: 72px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .thumb-placeholder {
+    width: 72px; height: 72px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(0,245,160,.15), rgba(0,217,245,.1));
+    border: 1px solid rgba(0,245,160,.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--neon);
+  }
+
+  .thumb-placeholder svg { width: 28px; height: 28px; }
+
+  .card-meta { flex: 1; min-width: 0; }
+
+  .card-tag {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--neon);
+    margin-bottom: 6px;
+  }
+
+  .card-tag svg { width: 11px; height: 11px; }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-artist {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--neon2);
+    margin-top: 8px;
+    background: rgba(0,217,245,.08);
+    border: 1px solid rgba(0,217,245,.15);
+    padding: 3px 10px;
+    border-radius: 50px;
+  }
+
+  .card-duration svg { width: 11px; height: 11px; }
+
+  /* ── AUDIO PLAYER ── */
+  .audio-wrap { padding: 20px; }
+
+  audio {
+    width: 100%;
+    height: 40px;
+    outline: none;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  /* Volume slider (muncul khusus mode SoundCloud) */
+  .volume-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-bottom: 0;
+    transition: max-height .35s var(--ease), opacity .3s var(--ease), margin .35s var(--ease);
+  }
+
+  .volume-row.show {
+    max-height: 40px;
+    opacity: 1;
+    margin-bottom: 16px;
+  }
+
+  .volume-row svg { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; }
+
+  .volume-row input[type="range"] {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 50px;
+    background: var(--border);
+    outline: none;
+    cursor: pointer;
+  }
+
+  .volume-row input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--neon), var(--neon2));
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(0,245,160,.4);
+    transition: transform .15s var(--ease);
+  }
+
+  .volume-row input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+  .volume-row input[type="range"]::-moz-range-thumb {
+    width: 16px; height: 16px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--neon), var(--neon2));
+    cursor: pointer;
+  }
+
+  .volume-row .vol-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--neon2);
+    width: 32px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* Prev / Next track controls (muncul khusus mode Audiomack) */
+  .track-nav {
+    display: flex;
+    gap: 8px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-bottom: 0;
+    transition: max-height .35s var(--ease), opacity .3s var(--ease), margin .35s var(--ease);
+  }
+
+  .track-nav.show {
+    max-height: 50px;
+    opacity: 1;
+    margin-bottom: 16px;
+  }
+
+  .nav-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .2s var(--ease), background .2s var(--ease), transform .15s var(--ease), opacity .2s var(--ease);
+  }
+
+  .nav-btn svg { width: 14px; height: 14px; }
+
+  .nav-btn:hover:not(:disabled) {
+    border-color: var(--neon);
+    background: rgba(0,245,160,.06);
+    color: var(--neon);
+  }
+
+  .nav-btn:active:not(:disabled) { transform: scale(.96); }
+
+  .nav-btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+  }
+
+  /* ── DOWNLOAD BTN ── */
+  .dl-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--neon), var(--neon2));
+    color: #0a0a0f;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px;
+    letter-spacing: 2px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+    cursor: pointer;
+    border: none;
+  }
+
+  .dl-btn svg { width: 18px; height: 18px; }
+
+  .dl-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0,245,160,.25);
+  }
+
+  .dl-btn:active { transform: translateY(0) scale(.98); }
+
+  /* ── INFO ROW ── */
+  .info-row {
+    padding: 0 20px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .info-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    transition: border-color .2s var(--ease);
+  }
+
+  .info-pill:hover { border-color: var(--border); }
+
+  .info-pill .label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .info-pill .label svg { width: 11px; height: 11px; }
+
+  .info-pill .val {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ── WATERMARK ── */
+  .watermark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+    padding: 20px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .watermark svg { width: 13px; height: 13px; color: var(--neon); }
+
+  .watermark a {
+    color: var(--neon);
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity .2s var(--ease);
+  }
+
+  .watermark a:hover { opacity: .8; }
+
+  /* ── HISTORY ── */
+  .history-section {
+    margin-top: 28px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height .4s var(--ease), opacity .35s var(--ease), margin .4s var(--ease);
+  }
+
+  .history-section.show {
+    max-height: 600px;
+    opacity: 1;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .history-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color .2s var(--ease), background .2s var(--ease), transform .15s var(--ease);
+  }
+
+  .history-item:hover {
+    border-color: var(--neon);
+    background: rgba(0,245,160,.05);
+    transform: translateX(2px);
+  }
+
+  .history-item .h-icon { width: 15px; height: 15px; flex-shrink: 0; color: var(--muted); }
+  .history-item .h-text { flex: 1; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .history-item .h-del {
+    color: var(--muted);
+    width: 15px; height: 15px;
+    padding: 4px;
+    cursor: pointer;
+    transition: color .2s var(--ease), transform .2s var(--ease);
+  }
+  .history-item .h-del:hover { color: var(--accent); transform: scale(1.15); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 380px) {
+    .chip { font-size: 10px; padding: 6px 11px; }
+    .card-title { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-badge"><span class="dot"></span> Premium Music</div>
+    <h1>CASE LAGU</h1>
+    <p class="subtitle">By <span>Airi</span> — Cari & Dengarkan Lagu Favoritmu</p>
+  </div>
+
+  <!-- PLATFORM CHIPS -->
+  <div class="chips" id="chips">
+    <div class="chip active" data-cmd="spotify">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5-1 4-1 4 1 4 1M8 11s2-1.5 4-1.5 4 1.5 4 1.5M9 17s1-.7 3-.7 3 .7 3 .7"/></svg>
+      Spotify
+    </div>
+    <div class="chip" data-cmd="ytmusic">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      YT Music
+    </div>
+    <div class="chip" data-cmd="soundcloud">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 15v-3M7 17v-7M11 17V8M15 17v-9M19 17a3 3 0 0 0 0-6 4 4 0 0 0-7.6-1.7"/></svg>
+      SoundCloud
+    </div>
+    <div class="chip" data-cmd="deezer">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M2 16h3v3H2zM8 16h3v3H8zM14 16h3v3h-3zM20 16h2v3h-2zM8 11h3v3H8zM14 11h3v3h-3zM20 11h2v3h-2zM14 6h3v3h-3zM20 6h2v3h-2z"/></svg>
+      Deezer
+    </div>
+    <div class="chip" data-cmd="applemusic">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
+      Apple
+    </div>
+    <div class="chip" data-cmd="audiomack">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 11v2M7 8v8M11 5v14M15 8v8M19 11v2"/></svg>
+      Audiomack
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <svg class="icon search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input type="text" id="queryInput" placeholder="Ketik judul lagu atau artis..." autocomplete="off"/>
+    <button id="searchBtn" onclick="doSearch()">
+      <svg class="icon icon-static" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <svg class="icon icon-spin" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9"/></svg>
+      CARI
+    </button>
+  </div>
+
+  <!-- STATUS -->
+  <div id="status"></div>
+
+  <!-- RESULT -->
+  <div id="result">
+    <div class="music-card">
+      <div class="card-top">
+        <div class="thumb-placeholder" id="thumbWrap">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <div class="card-meta">
+          <div class="card-tag">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+            Ditemukan
+          </div>
+          <div class="card-title" id="rTitle">—</div>
+          <div class="card-artist" id="rArtist">—</div>
+          <div class="card-duration" id="rDuration">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <span id="rDurationText">—</span>
+          </div>
+        </div>
+      </div>
+      <div class="audio-wrap">
+        <div class="track-nav" id="trackNav">
+          <button class="nav-btn" id="prevBtn" onclick="navTrack(-1)">
+            <svg class="icon" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+            Sebelumnya
+          </button>
+          <button class="nav-btn" id="nextBtn" onclick="navTrack(1)">
+            Berikutnya
+            <svg class="icon" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+          </button>
+        </div>
+        <div class="volume-row" id="volumeRow">
+          <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>
+          <input type="range" id="volumeSlider" min="0" max="100" value="100" oninput="setVolume(this.value)"/>
+          <span class="vol-val" id="volVal">100%</span>
+        </div>
+        <audio controls id="audioPlayer" preload="none">
+          Browser kamu tidak support audio.
+        </audio>
+        <a class="dl-btn" id="dlBtn" href="#" download>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          UNDUH LAGU
+        </a>
+      </div>
+      <div class="info-row">
+        <div class="info-pill">
+          <div class="label">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Platform
+          </div>
+          <div class="val" id="rPlatform">Spotify</div>
+        </div>
+        <div class="info-pill">
+          <div class="label">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            Format
+          </div>
+          <div class="val">MP3 Audio</div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      Powered by Airi
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="history-section" id="historySection">
+    <div class="section-label">Riwayat Pencarian</div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+
+</div>
+
+<script>
+  const API_BASE = "http://api.ikyyxd.my.id/search/spotifyplay?query=";
+  let activeCmd = "spotify";
+  let searchHistory = JSON.parse(localStorage.getItem("caseLaguHistory") || "[]");
+
+  const ICONS = {
+    check: '<svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>',
+    alert: '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+    x: '<svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+    spin: '<svg class="icon icon-spin" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9"/></svg>',
+    music: '<svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
+  };
+
+  // Chips — tiap platform punya behavior beda
+  document.querySelectorAll(".chip").forEach(c => {
+    c.addEventListener("click", () => {
+      document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+      c.classList.add("active");
+      activeCmd = c.dataset.cmd;
+      applyPlatformMode(activeCmd);
+    });
+  });
+
+  function applyPlatformMode(cmd) {
+    const volumeRow = document.getElementById("volumeRow");
+    const trackNav = document.getElementById("trackNav");
+    const historySection = document.getElementById("historySection");
+
+    // Reset dulu
+    volumeRow.classList.remove("show");
+    trackNav.classList.remove("show");
+
+    if (cmd === "soundcloud") {
+      // Tampilkan slider volume
+      volumeRow.classList.add("show");
+    }
+
+    if (cmd === "ytmusic") {
+      // Tampilkan riwayat pencarian otomatis + scroll ke sana
+      if (searchHistory.length) {
+        historySection.classList.add("show");
+        setTimeout(() => historySection.scrollIntoView({ behavior: "smooth", block: "nearest" }), 150);
+      } else {
+        setStatus(ICONS.alert + " Belum ada riwayat pencarian.", "error");
+      }
+    }
+
+    if (cmd === "audiomack") {
+      // Tampilkan tombol prev/next track dari riwayat
+      trackNav.classList.add("show");
+      updateNavButtons();
+    }
+  }
+
+  function setVolume(val) {
+    const audio = document.getElementById("audioPlayer");
+    audio.volume = val / 100;
+    document.getElementById("volVal").textContent = val + "%";
+  }
+
+  // Index posisi lagu sekarang di dalam riwayat (buat prev/next Audiomack)
+  let historyIndex = -1;
+
+  function updateNavButtons() {
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    prevBtn.disabled = historyIndex >= searchHistory.length - 1 || searchHistory.length === 0;
+    nextBtn.disabled = historyIndex <= 0;
+  }
+
+  function navTrack(dir) {
+    if (!searchHistory.length) {
+      setStatus(ICONS.alert + " Belum ada lagu di riwayat.", "error");
+      return;
+    }
+    const newIndex = historyIndex + dir;
+    if (newIndex < 0 || newIndex >= searchHistory.length) return;
+    historyIndex = newIndex;
+    const q = searchHistory[historyIndex];
+    document.getElementById("queryInput").value = q;
+    doSearch(true);
+  }
+
+  // Enter key
+  document.getElementById("queryInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") doSearch();
+  });
+
+  function setStatus(html, type) {
+    const el = document.getElementById("status");
+    if (!html) {
+      el.classList.remove("show", "loading", "error");
+      return;
+    }
+    el.className = "show " + type;
+    el.innerHTML = html;
+  }
+
+  function showResult(data) {
+    document.getElementById("rTitle").textContent = data.title || "Unknown";
+    document.getElementById("rArtist").textContent = data.artist || "Unknown";
+    document.getElementById("rDurationText").textContent = data.duration || "—";
+    document.getElementById("rPlatform").textContent = activeCmd.charAt(0).toUpperCase() + activeCmd.slice(1);
+
+    const audio = document.getElementById("audioPlayer");
+    const dlBtn = document.getElementById("dlBtn");
+    audio.src = data.download;
+    audio.volume = document.getElementById("volumeSlider").value / 100;
+    dlBtn.href = data.download;
+    dlBtn.download = (data.title || "lagu") + ".mp3";
+
+    const thumbWrap = document.getElementById("thumbWrap");
+    if (data.thumbnail || data.cover || data.image) {
+      thumbWrap.innerHTML = `<img class="thumb" src="${data.thumbnail || data.cover || data.image}" onerror="this.parentNode.innerHTML='${ICONS.music}'" alt="cover"/>`;
+    } else {
+      thumbWrap.innerHTML = ICONS.music;
+    }
+
+    const result = document.getElementById("result");
+    result.classList.add("show");
+    setTimeout(() => result.scrollIntoView({ behavior: "smooth", block: "nearest" }), 100);
+  }
+
+  async function doSearch(fromNav) {
+    let q = document.getElementById("queryInput").value.trim();
+    const btn = document.getElementById("searchBtn");
+
+    if (!q) {
+      setStatus(ICONS.alert + " Ketik judul lagu dulu ya!", "error");
+      return;
+    }
+
+    // Apple Music mode: otomatis cari versi remix
+    let searchQuery = q;
+    if (activeCmd === "applemusic" && !/remix/i.test(searchQuery)) {
+      searchQuery = searchQuery + " remix";
+    }
+
+    btn.disabled = true;
+    btn.classList.add("loading");
+
+    document.getElementById("result").classList.remove("show");
+    setStatus(ICONS.spin + " Mencari lagu: <b>" + searchQuery + "</b>...", "loading");
+
+    try {
+      const res = await fetch(API_BASE + encodeURIComponent(searchQuery));
+      const json = await res.json();
+
+      if (!json?.status || !json?.result?.download) {
+        setStatus(ICONS.x + " Lagu tidak ditemukan. Coba judul lain!", "error");
+      } else {
+        setStatus("", "");
+        showResult(json.result);
+        if (!fromNav) saveHistory(q);
+        if (activeCmd === "audiomack") updateNavButtons();
+      }
+
+    } catch (err) {
+      setStatus(ICONS.x + " Gagal konek ke server. Cek internet kamu!", "error");
+    }
+
+    btn.disabled = false;
+    btn.classList.remove("loading");
+  }
+
+  function saveHistory(q) {
+    searchHistory = [q, ...searchHistory.filter(x => x !== q)].slice(0, 8);
+    localStorage.setItem("caseLaguHistory", JSON.stringify(searchHistory));
+    historyIndex = 0;
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const section = document.getElementById("historySection");
+    const list = document.getElementById("historyList");
+    if (!searchHistory.length) { section.classList.remove("show"); return; }
+    section.classList.add("show");
+    list.innerHTML = searchHistory.map((q, i) => `
+      <div class="history-item" onclick="fillSearch('${q.replace(/'/g, "\\'")}')">
+        <svg class="icon h-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <span class="h-text">${q}</span>
+        <svg class="icon h-del" viewBox="0 0 24 24" onclick="delHistory(event,${i})"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+    `).join("");
+  }
+
+  function fillSearch(q) {
+    document.getElementById("queryInput").value = q;
+    doSearch();
+  }
+
+  function delHistory(e, i) {
+    e.stopPropagation();
+    searchHistory.splice(i, 1);
+    localStorage.setItem("caseLaguHistory", JSON.stringify(searchHistory));
+    renderHistory();
+  }
+
+  renderHistory();
+</script>
+</body>
+</html>
